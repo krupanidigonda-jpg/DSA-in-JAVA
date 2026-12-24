@@ -1,25 +1,42 @@
 class Solution {
-    public void rotate(int[] arr, int k) {
-        
-        k = k % arr.length;
-        
-        int res[]=new int[arr.length];
-        int st=arr.length-k;
-        int j=0;
-        
-        for(int i=st;i<arr.length;i++){
-            res[j]=arr[i];
-            j++;
-        }
-        
-        j=0;
-        for(int i=k;i<arr.length;i++){
-            res[i]=arr[j];
-            j++;
+    public void rotate(int[] nums, int k) {
+        int n = nums.length;
+        k = k % n;
+
+        int left = 0;
+        int right = n - 1;
+
+        // Reverse entire array
+        while(left < right) {
+            int temp = nums[left];
+            nums[left] = nums[right];
+            nums[right] = temp;
+            left++;
+            right--;
         }
 
-        for(int i=0;i<res.length;i++){
-            arr[i]=res[i];
+        // Reverse first k elements
+        left = 0;
+        right = k - 1;
+
+        while(left < right) {
+            int temp = nums[left];
+            nums[left] = nums[right];
+            nums[right] = temp;
+            left++;
+            right--;
+        }
+
+        // Reverse remaining elements
+        left = k;
+        right = n - 1;
+
+        while(left < right) {
+            int temp = nums[left];
+            nums[left] = nums[right];
+            nums[right] = temp;
+            left++;
+            right--;
         }
     }
 }
