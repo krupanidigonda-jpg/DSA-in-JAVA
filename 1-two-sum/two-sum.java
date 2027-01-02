@@ -1,12 +1,28 @@
 class Solution {
     public int[] twoSum(int[] nums, int target) {
-        HashMap<Integer,Integer>hs=new HashMap<>();
+        int arr[][]=new int[nums.length][2];
+
         for(int i=0;i<nums.length;i++){
-            if(!hs.containsKey(target-nums[i])){
-                hs.put(nums[i],i);
+            arr[i][0]=nums[i];
+            arr[i][1]=i;
+        }
+
+        Arrays.sort(arr,(a,b)->a[0]-b[0]);
+
+        int left=0;
+        int right=nums.length-1;
+
+        while(left<right){
+            int sum=arr[left][0]+arr[right][0];
+
+            if(sum==target){
+                return new int[]{arr[left][1],arr[right][1]};
+            }
+            else if(sum<target){
+                left++;
             }
             else{
-                return new int[]{hs.get(target-nums[i]),i};
+                right--;
             }
         }
         return new int[]{};
